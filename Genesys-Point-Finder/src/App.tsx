@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Home from './Components/home'
+import Home from './components/home'
 
 import './App.css'
 

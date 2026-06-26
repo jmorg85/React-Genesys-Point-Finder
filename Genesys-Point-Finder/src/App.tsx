@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { StrictMode, useState } from 'react'
 import Home from './components/home'
 
 import './App.css'
@@ -7,7 +7,9 @@ function App() {
 
   return (
     <>
-      <Home />
+      <StrictMode>
+        <Home />
+      </StrictMode>
     </>
   )
 }

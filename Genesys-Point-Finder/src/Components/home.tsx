@@ -24,7 +24,8 @@ export default function Home() {
     }
 
     return (
-        <div className='search-bar'>
+        <>
+            <div className='search-bar'>
             <input onChange={(x) => setSearchQuery(x.target.value)} type='search' placeholder='Search ...'></input>
             <select
             id='search-category'
@@ -39,18 +40,22 @@ export default function Home() {
                 ))}
             </select>
             <button type="submit" onClick={() => search()}>Enter</button>
-            <div>
+        </div>
+        <div>
                 {results ? 
-                results.map((result: CardProps) => 
-                <CardResults 
+                results.map((result: CardProps) => {
+                    if(result.misc_info[0].genesys_points != null && result.misc_info[0].genesys_points > 0) {
+                        return <CardResults 
                         id={result.id}
                         name={result.name}
                         genesys_point_value={result.misc_info[0].genesys_points} misc_info={[]} />
+                    }
+                }
                 )
                 :
                 ""
             }
             </div>
-        </div>
+        </>
     );
 }
